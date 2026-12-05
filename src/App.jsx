@@ -600,6 +600,10 @@ import './App.css';
 // }
 // export default App;
 
+
+//.........form data........................................//
+
+
 // import { Component } from 'react';
 
 // class App extends Component{
@@ -654,37 +658,82 @@ import './App.css';
 //  export default App;
 
 
+
+//....................api......get request....................................................//..
+
+
+// import { Component } from 'react';
+
+// class App extends Component{
+//   constructor(props){
+//     super(props)
+//     this.state={
+//       user:[]
+//     }
+//   }
+//   componentDidCatch(){
+//     fetch("").then(response=>response.json()).then(data=>{
+//       this.setState({
+//         user:data
+//       });
+//     });
+//   }
+//   render(){
+//      return(
+//       <div>
+//     <h1>user Header</h1>
+
+//     {this.state.user.map(user=>(
+//       <div key={user.id}>
+//       <h2>{user.name}</h2>
+//       <p>{user.email}</p>
+
+
+//       </div>
+//     ))}
+//     </div>
+//      )
+//   }
+// }
+// export default App;
+
+
+
 import { Component } from 'react';
 
 class App extends Component{
   constructor(props){
     super(props)
     this.state={
-      user:[]
+      posts:[]
     }
   }
   componentDidCatch(){
-    fetch("").then(response=>response.json()).then(data=>{
-      this.setState({
-        user:data
-      })
+    this.getPosts();
+  }
+
+  getPosts = async()=>{
+    
+    const response= await fetch("")
+
+    const data= await response.json()
+    this.setState({
+      posts:data.slice(0,1)
     })
   }
   render(){
-     return(
+    const{ posts}=this.state
+
+    return(
       <div>
-    <h1>user Header</h1>
-
-    {this.state.user.map(user=>(
-      <div key={user.id}>
-      <h2>{user.name}</h2>
-      <p>{user.email}</p>
-
-
+        <h1>post</h1>
+        <article key={posts.id}>
+         <h2>{posts.title}</h2>
+         <p>{posts.body}</p>
+        </article>
       </div>
-    ))}
-    </div>
-     )
+    )
   }
 }
-export default App;
+
+export default App ;
