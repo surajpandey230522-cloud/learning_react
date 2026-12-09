@@ -176,30 +176,33 @@ import './App.css';
 // }
 
 //........................................class component..........................................................................
+import { Component } from 'react';
+import {Name} from './mycart.jsx'
+class App extends Component{
+  render(){
+    let student={
+      name:"Suraj Pandey",
+      age:21,
+      rollno:108,
+      course:"React"
+    };
+    return (
+      <div className="container">
+        <h1>Student Data</h1>
+       <div className="card">
+         <h2>{student.name}</h2>
+         <p>Age:{student.age}</p>
+         <p>Rollno:{student.rollno}</p>
+         <p>Course:{student.course}</p>
+         <Name/>
 
-// class App extends Component{
-//   render(){
-//     let student={
-//       name:"Suraj Pandey",
-//       age:21,
-//       rollno:108,
-//       course:"React"
-//     };
-//     return (
-//       <div className="container">
-//         <h1>Student Data</h1>
-//        <div className="card">
-//          <h2>{student.name}</h2>
-//          <p>Age:{student.age}</p>
-//          <p>Rollno:{student.rollno}</p>
-//          <p>Course:{student.course}</p>
+       </div>
+      </div>
+    );
+  };
+};
 
-//        </div>
-//       </div>
-//     );
-//   };
-// };
-
+export default App;
 //............................................. useState  with class  component  .......//............................................................................
 
 // class App extends Component{
@@ -698,42 +701,43 @@ import './App.css';
 // export default App;
 
 
+// import {Name} from './mycart.jsx'
+// import { Component } from 'react';
 
-import { Component } from 'react';
+// class App extends Component{
+//   constructor(props){
+//     super(props)
+//     this.state={
+//       posts:[]
+//     }
+//   }
+//   componentDidCatch(){
+//     this.getPosts();
+//   }
 
-class App extends Component{
-  constructor(props){
-    super(props)
-    this.state={
-      posts:[]
-    }
-  }
-  componentDidCatch(){
-    this.getPosts();
-  }
-
-  getPosts = async()=>{
+//   getPosts = async()=>{
     
-    const response= await fetch("")
+//     const response= await fetch("")
 
-    const data= await response.json()
-    this.setState({
-      posts:data.slice(0,1)
-    })
-  }
-  render(){
-    const{ posts}=this.state
+//     const data= await response.json()
+//     this.setState({
+//       posts:data.slice(0,1)
+//     })
+//   }
+//   render(){
+//     const{ posts}=this.state
 
-    return(
-      <div>
-        <h1>post</h1>
-        <article key={posts.id}>
-         <h2>{posts.title}</h2>
-         <p>{posts.body}</p>
-        </article>
-      </div>
-    )
-  }
-}
+//     return(
+//       <div>
+//         <h1>post</h1>
+//         <article key={posts.id}>
+//          <h2>{posts.title}</h2>
+//          <p>{posts.body}</p>
+//         </article>
+//         <Name/>
+//       </div>
+//     )
+//   }
+// }
 
-export default App ;
+// export default App ;
