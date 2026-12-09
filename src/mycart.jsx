@@ -1,6 +1,6 @@
 import { Component } from "react";
 
-export class Name extends Component{
+ class Name extends Component{
     render(){
         return(
             <div>
@@ -9,4 +9,6 @@ export class Name extends Component{
         )
     }
 }
+
+export default Name;
 
