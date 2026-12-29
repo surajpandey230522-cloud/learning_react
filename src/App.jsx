@@ -176,33 +176,33 @@ import './App.css';
 // }
 
 //........................................class component..........................................................................
-// import { Component } from 'react';
-// import {Name} from './mycart.jsx'
-// class App extends Component{
-//   render(){
-//     let student={
-//       name:"Suraj Pandey",
-//       age:21,
-//       rollno:108,
-//       course:"React"
-//     };
-//     return (
-//       <div className="container">
-//         <h1>Student Data</h1>
-//        <div className="card">
-//          <h2>{student.name}</h2>
-//          <p>Age:{student.age}</p>
-//          <p>Rollno:{student.rollno}</p>
-//          <p>Course:{student.course}</p>
-//          <Name/>
+import { Component } from 'react';
+import {Name} from './mycart.jsx'
+class App extends Component{
+  render(){
+    let student={
+      name:"Suraj Pandey",
+      age:21,
+      rollno:108,
+      course:"React"
+    };
+    return (
+      <div className="container">
+        <h1>Student Data</h1>
+       <div className="card">
+         <h2>{student.name}</h2>
+         <p>Age:{student.age}</p>
+         <p>Rollno:{student.rollno}</p>
+         <p>Course:{student.course}</p>
+         <Name/>
 
-//        </div>
-//       </div>
-//     );
-//   };
-// };
+       </div>
+      </div>
+    );
+  };
+};
 
-// export default App;
+export default App;
 //............................................. useState  with class  component  .......//............................................................................
 
 // class App extends Component{
@@ -742,20 +742,20 @@ import './App.css';
 
 // export default App ;
 
-import { Component } from 'react';
+// import { Component } from 'react';
 
-class App extends Component{
-  constructor(props){
-    super(props)
-    this.state={
-      user:[]
-    }
-  }
-  componentDidCatch(){
-    fetch("").then(response=>response.json()).then(data =>{
-      this.setState({user:data.slice(0,1)})
-    })
-  }
-}
+// class App extends Component{
+//   constructor(props){
+//     super(props)
+//     this.state={
+//       user:[]
+//     }
+//   }
+//   componentDidCatch(){
+//     fetch("").then(response=>response.json()).then(data =>{
+//       this.setState({user:data.slice(0,1)})
+//     })
+//   }
+// }
 
-export default App;
+// export default App;
