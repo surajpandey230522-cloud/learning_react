@@ -176,33 +176,33 @@ import './App.css';
 // }
 
 //........................................class component..........................................................................
-import { Component } from 'react';
-import {Name} from './mycart.jsx'
-class App extends Component{
-  render(){
-    let student={
-      name:"Suraj Pandey",
-      age:21,
-      rollno:108,
-      course:"React"
-    };
-    return (
-      <div className="container">
-        <h1>Student Data</h1>
-       <div className="card">
-         <h2>{student.name}</h2>
-         <p>Age:{student.age}</p>
-         <p>Rollno:{student.rollno}</p>
-         <p>Course:{student.course}</p>
-         <Name/>
+// import { Component } from 'react';
+// import {Name} from './mycart.jsx'
+// class App extends Component{
+//   render(){
+//     let student={
+//       name:"Suraj Pandey",
+//       age:21,
+//       rollno:108,
+//       course:"React"
+//     };
+//     return (
+//       <div className="container">
+//         <h1>Student Data</h1>
+//        <div className="card">
+//          <h2>{student.name}</h2>
+//          <p>Age:{student.age}</p>
+//          <p>Rollno:{student.rollno}</p>
+//          <p>Course:{student.course}</p>
+//          <Name/>
 
-       </div>
-      </div>
-    );
-  };
-};
+//        </div>
+//       </div>
+//     );
+//   };
+// };
 
-export default App;
+// export default App;
 //............................................. useState  with class  component  .......//............................................................................
 
 // class App extends Component{
@@ -759,3 +759,46 @@ export default App;
 // }
 
 // export default App;
+
+
+import React, { Component } from 'react';
+
+class App extends Component {
+  constructor(props) {
+    super(props);
+    this.state = {
+      user: null,
+    };
+  }
+
+  // 1. Runs once on initial mount (like useEffect with [])
+  componentDidMount() {
+    this.fetchUser(this.props.userId);
+  }
+
+  // 2. Runs on updates (like useEffect with [userId])
+  componentDidUpdate(prevProps) {
+    // Must manually check if the dependency changed!
+    if (prevProps.userId !== this.props.userId) {
+      this.fetchUser(this.props.userId);
+    }
+  }
+
+  // 3. Cleanup before component unmounts (like useEffect's return function)
+  componentWillUnmount() {
+    console.log('Component is unmounting — clean up timers or listeners here');
+  }
+
+  fetchUser(userId) {
+    fetch(`https://example.com{userId}`)
+      .then((res) => res.json())
+      .then((data) => this.setState({ user: data }));
+  }
+
+  render() {
+    const { user } = this.state;
+    return <div>{user ? user.name : 'Loading...'}</div>;
+  }
+}
+
+export default App;
