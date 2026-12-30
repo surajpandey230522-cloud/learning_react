@@ -469,6 +469,8 @@ import './App.css';
 
 // export default App;
 
+
+//........................................................................................
 //  import { Component } from "react";
 // class App extends Component{
 //   constructor(props){
@@ -761,47 +763,73 @@ import './App.css';
 // export default App;
 
 //......................................................................................................
-import React, { Component } from 'react';
+// import React, { Component } from 'react';
 
-class App extends Component {
-  constructor(props) {
-    super(props);
-    this.state = {
-      user: null,
-    };
+// class App extends Component {
+//   constructor(props) {
+//     super(props);
+//     this.state = {
+//       user: null,
+//     };
+//   }
+
+//   // 1. Runs once on initial mount (like useEffect with [])
+//   componentDidMount() {
+//     this.fetchUser(this.props.userId);
+//   }
+
+//   // 2. Runs on updates (like useEffect with [userId])
+//   componentDidUpdate(prevProps) {
+//     // Must manually check if the dependency changed!
+//     if (prevProps.userId !== this.props.userId) {
+//       this.fetchUser(this.props.userId);
+//     }
+//   }
+
+//   // 3. Cleanup before component unmounts (like useEffect's return function)
+//   componentWillUnmount() {
+//     console.log('Component is unmounting — clean up timers or listeners here');
+//   }
+
+//   fetchUser(userId) {
+//     fetch(`https://example.com{userId}`)
+//       .then((res) => res.json())
+//       .then((data) => this.setState({ user: data }));
+//   }
+
+//   render() {
+//     const { user } = this.state;
+//     return <div>{user ? user.name : 'Loading...'}</div>;
+//   }
+// }
+
+// export default App;
+
+//..
+
+
+
+import { Component } from 'react';
+
+class App extends Component{
+
+  constructor(props){
+   super(props)
+   this.state={
+    count:0
+   }
+  }
+  render(){
+    return(
+    <div>
+    <h1>counter:{this.state.count}</h1>
+    <button onClick={()=>{this.setState({count:this.state.count+1})}}>add</button>
+    <br></br>
+    <button onClick={()=>{ this.setState({count:this.state.count-1})}}>remove</button>
+    </div>
+    )
   }
 
-  // 1. Runs once on initial mount (like useEffect with [])
-  componentDidMount() {
-    this.fetchUser(this.props.userId);
-  }
-
-  // 2. Runs on updates (like useEffect with [userId])
-  componentDidUpdate(prevProps) {
-    // Must manually check if the dependency changed!
-    if (prevProps.userId !== this.props.userId) {
-      this.fetchUser(this.props.userId);
-    }
-  }
-
-  // 3. Cleanup before component unmounts (like useEffect's return function)
-  componentWillUnmount() {
-    console.log('Component is unmounting — clean up timers or listeners here');
-  }
-
-  fetchUser(userId) {
-    fetch(`https://example.com{userId}`)
-      .then((res) => res.json())
-      .then((data) => this.setState({ user: data }));
-  }
-
-  render() {
-    const { user } = this.state;
-    return <div>{user ? user.name : 'Loading...'}</div>;
-  }
 }
-
 export default App;
 
-
-//routing .................................................................??
