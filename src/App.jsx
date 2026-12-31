@@ -809,27 +809,43 @@ import './App.css';
 
 
 
-import { Component } from 'react';
+// import { Component } from 'react';
 
-class App extends Component{
+// class App extends Component{
 
-  constructor(props){
-   super(props)
-   this.state={
-    count:0
-   }
-  }
-  render(){
-    return(
-    <div>
-    <h1>counter:{this.state.count}</h1>
-    <button onClick={()=>{this.setState({count:this.state.count+1})}}>add</button>
+//   constructor(props){
+//    super(props)
+//    this.state={
+//     count:0
+//    }
+//   }
+//   render(){
+//     return(
+//     <div>
+//     <h1>counter:{this.state.count}</h1>
+//     <button onClick={()=>{this.setState({count:this.state.count+1})}}>add</button>
+//     <br></br>
+//     <button onClick={()=>{ this.setState({count:this.state.count-1})}}>remove</button>
+//     </div>
+//     )
+//   }
+
+// }
+// export default App;
+
+
+import { useState } from 'react';
+function App(){
+const[count,setCount]=useState(0)
+
+return(
+  <div>
+    <h1>Counter:{count}</h1>
+    <button onClick={()=>{setCount(count+1)}} >increase</button>
     <br></br>
-    <button onClick={()=>{ this.setState({count:this.state.count-1})}}>remove</button>
-    </div>
-    )
-  }
-
+    <button onClick={()=>{setCount(count-1)}}>decrease</button>
+  </div>
+)
 }
-export default App;
 
+export default App;
